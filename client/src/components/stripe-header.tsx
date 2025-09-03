@@ -96,37 +96,39 @@ export default function StripeHeader() {
 
   return (
     <section id="inicio" className="relative w-full h-screen overflow-hidden bg-white">
-      {/* Capa de gradiente principal - Con más rosa prominente como te gustaba */}
+      {/* Capa de gradiente principal - COLORES VIVOS como las imágenes de Stripe */}
       <div 
         ref={gradientLayer1Ref}
-        className="absolute w-[320%] h-[240%] top-[-30%] left-[-50%] opacity-70"
+        className="absolute w-[350%] h-[280%] top-[-40%] left-[-60%] opacity-85"
         style={{
           background: `
             linear-gradient(135deg, 
-              #ffb347 0%,    /* Naranja cálido esquina sup izq */
-              #ff8a80 18%,   /* Coral */
-              #ff6b9d 35%,   /* Rosa vibrante - MÁS PROMINENTE */
-              #f48fb1 50%,   /* Rosa suave */
-              #ce93d8 65%,   /* Púrpura rosado */
-              #b39ddb 80%,   /* Lavanda */
-              #90caf9 100%   /* Azul esquina inf der */
+              #ff4500 0%,    /* Naranja vibrante esquina sup izq */
+              #ff6347 15%,   /* Coral intenso */
+              #ff1493 30%,   /* Rosa/magenta VIVO */
+              #e91e63 45%,   /* Rosa intenso */
+              #9c27b0 60%,   /* Púrpura vibrante */
+              #8a2be2 75%,   /* Púrpura eléctrico */
+              #1e90ff 90%,   /* Azul vibrante */
+              #00bfff 100%   /* Cyan esquina inf der */
             )
           `,
           mixBlendMode: 'multiply'
         }}
       />
 
-      {/* Capa de gradiente secundaria - Rosa complementario */}
+      {/* Capa de gradiente secundaria - Rosa/magenta intenso */}
       <div 
         ref={gradientLayer2Ref}
-        className="absolute w-[250%] h-[200%] top-[-25%] left-[-35%] opacity-45"
+        className="absolute w-[280%] h-[220%] top-[-30%] left-[-40%] opacity-60"
         style={{
           background: `
-            radial-gradient(ellipse at 30% 30%, 
-              #ff8a80 0%,    /* Coral rosado */
-              #ff6b9d 25%,   /* Rosa central */
-              #f8bbd9 50%,   /* Rosa claro */
-              #e1bee7 75%,   /* Lavanda rosado */
+            radial-gradient(ellipse at 25% 25%, 
+              #ff4081 0%,    /* Rosa eléctrico */
+              #ff1493 20%,   /* Magenta vibrante */
+              #e91e63 40%,   /* Rosa intenso */
+              #9c27b0 60%,   /* Púrpura */
+              #8a2be2 80%,   /* Púrpura eléctrico */
               transparent 100%
             )
           `,
