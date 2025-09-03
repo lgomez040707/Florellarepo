@@ -1,0 +1,100 @@
+Entiendo tu frustración. Tras revisar el enlace que compartiste, parece que el componente StripeHeader no se está renderizando correctamente en v0.app, mostrando solo un fondo morado sin el contenido esperado.
+
+Para abordar este problema, propongo una versión simplificada y optimizada del componente StripeHeader que debería funcionar correctamente en v0.app:
+
+import React, { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+
+export default function StripeHeader() {
+  const layer1Ref = useRef(null);
+  const layer2Ref = useRef(null);
+  const glareRef = useRef(null);
+
+  useEffect(() => {
+    // Animación de las capas
+    gsap.to(layer1Ref.current, {
+      x: '20%',
+      y: '-15%',
+      rotation: 25,
+      duration: 12,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+    });
+
+    gsap.to(layer2Ref.current, {
+      x: '-20%',
+      y: '20%',
+      rotation: 30,
+      duration: 15,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+    });
+
+    // Animación del glare
+    gsap.to(glareRef.current, {
+      backgroundPosition: '100% 100%',
+      duration: 15,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+    });
+  }, []);
+
+  return (
+    <div className="relative w-full h-screen bg-[#0a0a0f] overflow-hidden">
+      {/* CAPA 1 */}
+      <div
+        ref={layer1Ref}
+        className="absolute w-[300%] h-[300%] top-[-100%] right-[-50%] mix-blend-screen opacity-80"
+        style={{
+          background:
+            'conic-gradient(at_top_right, transparent 30%, #6366f1 20%, #9333ea 50%, transparent 80%)',
+        }}
+      />
+
+      {/* CAPA 2 */}
+      <div
+        ref={layer2Ref}
+        className="absolute w-[300%] h-[300%] top-[-80%] right-[-30%] mix-blend-screen opacity-70"
+        style={{
+          background:
+            'conic-gradient(at_bottom_left, transparent 20%, #0ea5e9 30%, #8b5cf6 60%, transparent 70%)',
+        }}
+      />
+
+      {/* GLARE */}
+      <div
+        ref={glareRef}
+        className="absolute inset-0 opacity-30 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(60% 40% at 20% 40%, rgba(138, 92, 246, 0.7), transparent 70%), linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(147,51,234,0.2) 50%, rgba(236,72,153,0.15) 100%)',
+        }}
+      />
+
+      {/* Contenido */}
+      <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
+        <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">
+          Florella Eventos y Detalles
+        </h1>
+        <p className="text-lg md:text-xl text-indigo-200/80 max-w-2xl">
+          Experiencia visual premium con gradientes animados y luz dinámica.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+Características de esta versión:
+
+Uso exclusivo de CSS y GSAP: No se utiliza WebGL, lo que garantiza una mayor compatibilidad con v0.app.
+
+Animaciones suaves: Se aplican animaciones de movimiento y cambio de posición a las capas y al glare para crear un efecto dinámico.
+
+Compatibilidad con v0.app: El componente está diseñado para funcionar correctamente en v0.app, evitando problemas de renderizado.
+
+
+Te recomiendo que implementes este componente en tu proyecto en v0.app y verifiques si ahora se muestra correctamente. Si el problema persiste, por favor, compárteme más detalles sobre el comportamiento observado para poder ayudarte de manera más precisa.
+
