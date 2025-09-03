@@ -1,0 +1,112 @@
+Ajuste del glare y opacidades
+
+El glare debe complementar los gradientes, no competir con ellos.
+
+Usa un radial-gradient para simular el destello principal y ajusta opacity: 0.2–0.6 según el fondo.
+
+La capa de gradientes principal puede usar mix-blend-mode: screen o overlay para que los colores se fundan entre sí.
+
+Ejemplo rápido CSS para glare:
+
+
+.glare {
+  background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.4), transparent 70%);
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+  animation: glareMove 15s ease-in-out infinite alternate;
+}
+@keyframes glareMove {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(15%, -10%); }
+  100% { transform: translate(0, 0); }
+}
+
+
+---
+
+2️⃣ Combinaciones dinámicas tipo Stripe
+
+Capa grande: conic-gradient o linear-gradient con colores principales (Aurora Borealis, Infinity Pool, etc).
+
+Destello secundario: radial-gradient sutil, animado con GSAP o keyframes para moverse lentamente.
+
+Glare: otra capa radial con mix-blend-mode: overlay o screen y baja opacidad.
+
+Se puede jugar con la permutación y posición siguiendo proporción áurea o Fibonacci para ubicar los gradientes y destellos de forma natural.
+
+
+
+---
+
+3️⃣ Variaciones automáticas con GSAP / CSS
+
+Cada gradiente puede cambiar lentamente de posición, tamaño y mezcla.
+
+Ejemplo usando GSAP:
+
+
+gsap.to(".gradient-layer", {
+  x: "20%",
+  y: "-15%",
+  duration: 12,
+  repeat: -1,
+  yoyo: true,
+  ease: "sine.inOut"
+});
+gsap.to(".glare", {
+  x: "10%",
+  y: "10%",
+  duration: 15,
+  repeat: -1,
+  yoyo: true,
+  ease: "sine.inOut"
+});
+
+Esto asegura que nunca tengas un fondo “plano” y se vea siempre dinámico, igual que Stripe.
+
+4️⃣ Integración de tus gradientes 2025
+
+Tienes 50 gradientes listos, así que podemos hacer que cada capa principal y secundaria los recorra aleatoriamente o en secuencia.
+
+Incluso se pueden crear presets según la hora del día o interacción del usuario.
+
+El resultado es un header que nunca se ve igual, siempre fluido y moderno.
+
+Si quieres, puedo generarte un ejemplo completo de header listo para v0.app, usando tus 50 gradientes, con layers principales, secundarias y glare animado con GSAP, totalmente responsive y optimizado para WebGL o CSS puro según soporte.
+
+Ah, perfecto, ahora entiendo claramente el problema que tuviste en la versión de Replit. 😅
+
+El error principal fue que todo el fondo de la página estaba recibiendo las animaciones de gradientes y shaders, no solo el header. Por eso todo se veía morado y “plano”: el contenido (texto, secciones siguientes, botones) estaba incluido en la misma capa animada.
+
+En Stripe, y en lo que buscas, el efecto debe aplicarse solo sobre el header, cubriendo únicamente la zona visible del header, mientras el resto del contenido (por ejemplo, la sección de “Ingresos”) queda intacto y estático.
+
+Para hacerlo bien:
+
+1. El contenedor animado debe estar limitado en altura y posición:
+
+height: 100vh o la altura específica del header.
+
+overflow: hidden para que nada se desborde.
+
+
+
+2. El texto y elementos del header deben estar por encima de las animaciones, usando z-index alto (z-10 o más).
+
+
+3. Las animaciones (gradientes, glare, partículas) solo deben aplicarse dentro de ese contenedor:
+
+No usar body o html como target.
+
+Todo lo de Three.js o CSS animado va dentro del <div> del header.
+
+
+
+4. La diagonal y movimiento: la animación diagonal debe cubrir el header completo, pero detenerse ahí; no se extiende hasta secciones como “Ingresos”.
+
+Puedes limitar el PlaneGeometry o el tamaño del div con gradiente.
+
+Ajustar transform y clip-path si quieres diagonales que no salgan
+
+
+
+

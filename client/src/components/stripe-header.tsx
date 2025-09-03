@@ -1,165 +1,49 @@
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import * as THREE from 'three';
 import { gsap } from 'gsap';
 
 export default function StripeHeader() {
-  const mountRef = useRef<HTMLDivElement>(null);
+  const gradientLayer1Ref = useRef<HTMLDivElement>(null);
+  const gradientLayer2Ref = useRef<HTMLDivElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mount = mountRef.current;
-    if (!mount) return;
-
-    // --- Configuración de Three.js ---
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 5;
-
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-    });
-    renderer.setPixelRatio(window.devicePixelRatio > 1 ? 1.5 : 1);
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(0x0a0a0f, 1);
-    mount.appendChild(renderer.domElement);
-
-    // --- Shader para el efecto Stripe (gradientes orgánicos) ---
-    const vertexShader = `
-      uniform float uTime;
-      varying vec2 vUv;
-
-      // Ruido Simplex para movimiento orgánico
-      vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
-      float snoise(vec2 v) {
-        const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
-        vec2 i = floor(v + dot(v, C.yy));
-        vec2 x0 = v - i + dot(i, C.xx);
-        vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-        vec4 x12 = x0.xyxy + C.xxzz;
-        x12.xy -= i1;
-        i = mod(i, 289.0);
-        vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
-        vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
-        m = m*m;
-        m = m*m;
-        vec3 x = 2.0 * fract(p * C.www) - 1.0;
-        vec3 h = abs(x) - 0.5;
-        vec3 ox = floor(x + 0.5);
-        vec3 a0 = x - ox;
-        m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
-        vec3 g = (a0.xzy + h.xzy) * (1.0 - 2.0 * m.xzy);
-        return dot(g, m);
-      }
-
-      void main() {
-        vUv = uv;
-        vec3 pos = position;
-        float noise = snoise(pos.xy * 0.5 + uTime * 0.3) * 0.2;
-        pos.z += noise;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-      }
-    `;
-
-    const fragmentShader = `
-      uniform float uTime;
-      uniform vec3 colorA;
-      uniform vec3 colorB;
-      uniform vec3 colorC;
-      varying vec2 vUv;
-
-      vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
-      float snoise(vec2 v) {
-        const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
-        vec2 i = floor(v + dot(v, C.yy));
-        vec2 x0 = v - i + dot(i, C.xx);
-        vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-        vec4 x12 = x0.xyxy + C.xxzz;
-        x12.xy -= i1;
-        i = mod(i, 289.0);
-        vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
-        vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
-        m = m*m;
-        m = m*m;
-        vec3 x = 2.0 * fract(p * C.www) - 1.0;
-        vec3 h = abs(x) - 0.5;
-        vec3 ox = floor(x + 0.5);
-        vec3 a0 = x - ox;
-        m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
-        vec3 g = (a0.xzy + h.xzy) * (1.0 - 2.0 * m.xzy);
-        return dot(g, m);
-      }
-
-      void main() {
-        vec2 uv = vUv;
-        float noise = snoise(uv * 3.0 + uTime * 0.2);
-        vec3 color = mix(colorA, colorB, uv.y + noise * 0.3);
-        color = mix(color, colorC, smoothstep(0.2, 0.8, length(uv - 0.5)) + noise * 0.2);
-        gl_FragColor = vec4(color, 0.85);
-      }
-    `;
-
-    // --- Colores personalizados basados en el diseño de Florella ---
-    const uniforms = {
-      uTime: { value: 0 },
-      colorA: { value: new THREE.Color(0xE91E63) }, // Rosa principal
-      colorB: { value: new THREE.Color(0x9C27B0) }, // Púrpura secundario
-      colorC: { value: new THREE.Color(0x2196F3) }, // Azul
-    };
-
-    const geometry = new THREE.PlaneGeometry(6, 6, 64, 64);
-    const material = new THREE.ShaderMaterial({
-      vertexShader,
-      fragmentShader,
-      uniforms,
-      transparent: true,
-    });
-
-    const plane = new THREE.Mesh(geometry, material);
-    scene.add(plane);
-
-    // --- Efecto "glare" (destello sutil como Stripe) ---
-    const glare = glareRef.current;
-    if (glare) {
-      gsap.to(glare, {
-        backgroundPosition: "100% 100%",
-        duration: 15,
+    // Animaciones GSAP para gradientes principales
+    if (gradientLayer1Ref.current) {
+      gsap.to(gradientLayer1Ref.current, {
+        x: "20%",
+        y: "-15%",
+        rotation: 25,
+        duration: 12,
         repeat: -1,
         yoyo: true,
-        ease: "sine.inOut",
+        ease: "sine.inOut"
       });
     }
 
-    // --- Animación ---
-    const clock = new THREE.Clock();
-    const animate = () => {
-      uniforms.uTime.value += clock.getDelta();
-      plane.rotation.x = Math.sin(uniforms.uTime.value * 0.5) * 0.05;
-      plane.rotation.y = Math.cos(uniforms.uTime.value * 0.3) * 0.05;
-      renderer.render(scene, camera);
-      requestAnimationFrame(animate);
-    };
-    animate();
+    if (gradientLayer2Ref.current) {
+      gsap.to(gradientLayer2Ref.current, {
+        x: "-20%",
+        y: "20%",
+        rotation: -30,
+        duration: 15,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    }
 
-    // --- Ajuste al redimensionar la ventana ---
-    const handleResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    };
-    window.addEventListener("resize", handleResize);
-
-    // --- Limpieza al desmontar ---
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      if (mount && renderer.domElement && mount.contains(renderer.domElement)) {
-        mount.removeChild(renderer.domElement);
-      }
-      renderer.dispose();
-      geometry.dispose();
-      material.dispose();
-    };
+    // Animación del glare (destello)
+    if (glareRef.current) {
+      gsap.to(glareRef.current, {
+        x: "10%",
+        y: "10%",
+        duration: 15,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+    }
   }, []);
 
   const scrollToSection = (sectionId: string) => {
@@ -171,26 +55,53 @@ export default function StripeHeader() {
 
   return (
     <section id="inicio" className="relative w-full h-screen overflow-hidden bg-[#0a0a0f]">
-      {/* Canvas de Three.js (animación) */}
-      <div ref={mountRef} className="absolute inset-0 z-0" />
-
-      {/* Efecto glare (destello) */}
-      <div
-        ref={glareRef}
-        className="absolute inset-0 z-10 opacity-30 pointer-events-none"
+      {/* Capa de gradiente principal */}
+      <div 
+        ref={gradientLayer1Ref}
+        className="absolute w-[300%] h-[300%] top-[-100%] right-[-50%] opacity-80"
         style={{
-          background: `
-            radial-gradient(60% 40% at 20% 40%, rgba(233, 30, 99, 0.4), transparent 70%),
-            linear-gradient(135deg,
-              rgba(156, 39, 176, 0.1) 0%,
-              rgba(233, 30, 99, 0.2) 50%,
-              rgba(33, 150, 243, 0.15) 100%
-            )
-          `,
+          background: 'conic-gradient(from 0deg at 50% 50%, transparent 0%, #E91E63 20%, #9C27B0 50%, #2196F3 80%, transparent 100%)',
+          mixBlendMode: 'screen'
         }}
       />
 
-      {/* Contenido */}
+      {/* Capa de gradiente secundaria */}
+      <div 
+        ref={gradientLayer2Ref}
+        className="absolute w-[280%] h-[280%] top-[-80%] left-[-40%] opacity-70"
+        style={{
+          background: 'conic-gradient(from 90deg at 30% 70%, transparent 0%, #FF4081 25%, #AB47BC 55%, #42A5F5 85%, transparent 100%)',
+          mixBlendMode: 'overlay'
+        }}
+      />
+
+      {/* Glare (destello principal) */}
+      <div
+        ref={glareRef}
+        className="absolute inset-0 pointer-events-none opacity-35"
+        style={{
+          background: 'radial-gradient(circle at 30% 40%, rgba(255,255,255,0.4), transparent 70%)',
+          mixBlendMode: 'overlay'
+        }}
+      />
+
+      {/* Destello secundario estático */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-25"
+        style={{
+          background: `
+            radial-gradient(ellipse at 70% 20%, rgba(233, 30, 99, 0.3), transparent 60%),
+            linear-gradient(135deg, 
+              rgba(156, 39, 176, 0.1) 0%, 
+              rgba(33, 150, 243, 0.15) 50%, 
+              rgba(255, 64, 129, 0.1) 100%
+            )
+          `,
+          mixBlendMode: 'screen'
+        }}
+      />
+
+      {/* Contenido del header */}
       <div className="relative z-20 flex flex-col items-center justify-center h-full text-center px-4">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight" data-testid="text-main-title">
