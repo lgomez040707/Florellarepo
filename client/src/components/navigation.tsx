@@ -66,11 +66,11 @@ export default function Navigation() {
             </div>
           </div>
           
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Button con efecto glassmorphism como Stripe */}
           <div className="md:hidden">
             <button 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-foreground hover:text-primary"
+              className="relative p-2 rounded-lg text-foreground hover:text-primary transition-all duration-200 bg-white/20 backdrop-blur-sm border border-white/30 hover:bg-white/30"
               data-testid="button-mobile-menu"
             >
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}

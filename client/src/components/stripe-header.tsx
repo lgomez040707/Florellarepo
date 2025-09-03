@@ -8,13 +8,13 @@ export default function StripeHeader() {
   const glareRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Animaciones GSAP para gradientes principales
+    // Animaciones GSAP - Movimiento diagonal como Stripe (sup izq a inf der)
     if (gradientLayer1Ref.current) {
       gsap.to(gradientLayer1Ref.current, {
-        x: "20%",
-        y: "-15%",
-        rotation: 25,
-        duration: 12,
+        x: "25%",
+        y: "20%", 
+        rotation: 15,
+        duration: 18,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut"
@@ -23,22 +23,22 @@ export default function StripeHeader() {
 
     if (gradientLayer2Ref.current) {
       gsap.to(gradientLayer2Ref.current, {
-        x: "-20%",
-        y: "20%",
-        rotation: -30,
-        duration: 15,
+        x: "-15%",
+        y: "-10%",
+        rotation: -20,
+        duration: 22,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut"
       });
     }
 
-    // Animación del glare (destello)
+    // Animación del glare (destello sutil)
     if (glareRef.current) {
       gsap.to(glareRef.current, {
-        x: "15%",
-        y: "-10%",
-        duration: 15,
+        x: "10%",
+        y: "15%",
+        duration: 20,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut"
@@ -54,49 +54,51 @@ export default function StripeHeader() {
   };
 
   return (
-    <section id="inicio" className="relative w-full h-screen overflow-hidden bg-gradient-to-br from-white via-rose-50 to-pink-50">
-      {/* Capa de gradiente principal - Colores exactos de Stripe */}
+    <section id="inicio" className="relative w-full h-screen overflow-hidden bg-white">
+      {/* Capa de gradiente principal - Exacto como Stripe (diagonal superior izq a inferior der) */}
       <div 
         ref={gradientLayer1Ref}
-        className="absolute w-[300%] h-[300%] top-[-100%] right-[-50%] opacity-60"
+        className="absolute w-[300%] h-[250%] top-[-25%] left-[-50%] opacity-85"
         style={{
           background: `
             linear-gradient(135deg, 
-              #ff6b35 0%,    /* Naranja coral */
-              #f7931e 25%,   /* Naranja */
-              #e91e63 50%,   /* Rosa magenta */
-              #9c27b0 75%,   /* Púrpura */
-              #673ab7 100%   /* Púrpura oscuro */
+              #ff6b35 0%,    /* Naranja coral esquina sup izq */
+              #ff4757 15%,   /* Rojo coral */
+              #e84393 30%,   /* Rosa */
+              #fd79a8 45%,   /* Rosa claro */
+              #a29bfe 60%,   /* Púrpura suave */
+              #6c5ce7 75%,   /* Púrpura */
+              #74b9ff 90%,   /* Azul claro */
+              #0984e3 100%   /* Azul esquina inf der */
             )
           `,
           mixBlendMode: 'multiply'
         }}
       />
 
-      {/* Capa de gradiente secundaria */}
+      {/* Capa de gradiente secundaria - Complemento sutil */}
       <div 
         ref={gradientLayer2Ref}
-        className="absolute w-[280%] h-[280%] top-[-80%] left-[-40%] opacity-45"
+        className="absolute w-[250%] h-[200%] top-[-20%] left-[-30%] opacity-40"
         style={{
           background: `
-            linear-gradient(45deg, 
-              #ff4081 0%,    /* Rosa vibrante */
-              #e040fb 30%,   /* Magenta */
-              #7c4dff 60%,   /* Púrpura */
-              #3f51b5 90%,   /* Azul índigo */
-              #2196f3 100%   /* Azul */
+            radial-gradient(ellipse at 20% 20%, 
+              #ff7675 0%,
+              #fd79a8 40%,
+              #fdcb6e 80%,
+              transparent 100%
             )
           `,
           mixBlendMode: 'overlay'
         }}
       />
 
-      {/* Glare principal (destello) */}
+      {/* Glare principal (destello como Stripe) */}
       <div
         ref={glareRef}
-        className="absolute inset-0 pointer-events-none opacity-30"
+        className="absolute inset-0 pointer-events-none opacity-35"
         style={{
-          background: 'radial-gradient(circle at 30% 40%, rgba(255,255,255,0.6), transparent 70%)',
+          background: 'radial-gradient(circle at 25% 35%, rgba(255,255,255,0.5), transparent 65%)',
           mixBlendMode: 'overlay'
         }}
       />
@@ -106,10 +108,10 @@ export default function StripeHeader() {
         className="absolute inset-0 pointer-events-none opacity-20"
         style={{
           background: `
-            radial-gradient(ellipse at 70% 20%, rgba(255, 107, 53, 0.3), transparent 60%),
-            radial-gradient(ellipse at 25% 80%, rgba(156, 39, 176, 0.2), transparent 65%)
+            radial-gradient(ellipse at 75% 15%, rgba(255, 255, 255, 0.4), transparent 60%),
+            radial-gradient(ellipse at 15% 85%, rgba(255, 255, 255, 0.3), transparent 70%)
           `,
-          mixBlendMode: 'multiply'
+          mixBlendMode: 'overlay'
         }}
       />
 
