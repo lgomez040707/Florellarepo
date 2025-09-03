@@ -36,8 +36,8 @@ export default function StripeHeader() {
     // Animación del glare (destello)
     if (glareRef.current) {
       gsap.to(glareRef.current, {
-        x: "10%",
-        y: "10%",
+        x: "15%",
+        y: "-10%",
         duration: 15,
         repeat: -1,
         yoyo: true,
@@ -55,27 +55,56 @@ export default function StripeHeader() {
 
   return (
     <section id="inicio" className="relative w-full h-screen overflow-hidden bg-[#0a0a0f]">
-      {/* Capa de gradiente principal */}
+      {/* Capa de gradiente principal - Phoenix Fire + Neon Glow */}
       <div 
         ref={gradientLayer1Ref}
-        className="absolute w-[300%] h-[300%] top-[-100%] right-[-50%] opacity-80"
+        className="absolute w-[350%] h-[350%] top-[-125%] right-[-75%] opacity-75"
         style={{
-          background: 'conic-gradient(from 0deg at 50% 50%, transparent 0%, #E91E63 20%, #9C27B0 50%, #2196F3 80%, transparent 100%)',
+          background: `
+            conic-gradient(from 0deg at 50% 50%, 
+              transparent 0%, 
+              #ff512f 15%, 
+              #dd2476 35%, 
+              #ff006e 55%, 
+              #8338ec 75%, 
+              transparent 95%
+            )
+          `,
           mixBlendMode: 'screen'
         }}
       />
 
-      {/* Capa de gradiente secundaria */}
+      {/* Capa de gradiente secundaria - Cyber Punk + Electric Violet */}
       <div 
         ref={gradientLayer2Ref}
-        className="absolute w-[280%] h-[280%] top-[-80%] left-[-40%] opacity-70"
+        className="absolute w-[320%] h-[320%] top-[-100%] left-[-60%] opacity-65"
         style={{
-          background: 'conic-gradient(from 90deg at 30% 70%, transparent 0%, #FF4081 25%, #AB47BC 55%, #42A5F5 85%, transparent 100%)',
+          background: `
+            conic-gradient(from 90deg at 30% 70%, 
+              transparent 10%, 
+              #ff073a 25%, 
+              #f700ff 45%, 
+              #a770ef 65%, 
+              #3a86ff 85%, 
+              transparent 100%
+            )
+          `,
           mixBlendMode: 'overlay'
         }}
       />
 
-      {/* Glare (destello principal) */}
+      {/* Gradiente base estático - Aurora Borealis */}
+      <div
+        className="absolute inset-0 opacity-40"
+        style={{
+          background: `
+            linear-gradient(45deg, #a8edea 0%, #fed6e3 100%)
+          `,
+          mixBlendMode: 'multiply'
+        }}
+      />
+
+      {/* Glare principal (destello) */}
       <div
         ref={glareRef}
         className="absolute inset-0 pointer-events-none opacity-35"
@@ -85,17 +114,13 @@ export default function StripeHeader() {
         }}
       />
 
-      {/* Destello secundario estático */}
+      {/* Destello secundario - Miami Vice */}
       <div
         className="absolute inset-0 pointer-events-none opacity-25"
         style={{
           background: `
-            radial-gradient(ellipse at 70% 20%, rgba(233, 30, 99, 0.3), transparent 60%),
-            linear-gradient(135deg, 
-              rgba(156, 39, 176, 0.1) 0%, 
-              rgba(33, 150, 243, 0.15) 50%, 
-              rgba(255, 64, 129, 0.1) 100%
-            )
+            radial-gradient(ellipse at 75% 25%, rgba(240, 147, 251, 0.3), transparent 65%),
+            radial-gradient(ellipse at 25% 75%, rgba(245, 87, 108, 0.2), transparent 55%)
           `,
           mixBlendMode: 'screen'
         }}
@@ -104,19 +129,19 @@ export default function StripeHeader() {
       {/* Contenido del header */}
       <div className="relative z-20 flex flex-col items-center justify-center h-full text-center px-4">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight" data-testid="text-main-title">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight drop-shadow-lg" data-testid="text-main-title">
             Florella
             <span className="block text-4xl md:text-5xl lg:text-6xl text-white/90 mt-2">
               Eventos y Detalles
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-8 leading-relaxed" data-testid="text-hero-description">
+          <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-8 leading-relaxed drop-shadow-md" data-testid="text-hero-description">
             Creamos experiencias únicas a través del arte floral. Desde bodas elegantes hasta eventos corporativos, cada detalle cuenta nuestra historia de pasión y dedicación.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               onClick={() => scrollToSection('servicios')}
-              className="bg-white text-foreground px-8 py-4 rounded-full font-semibold hover:bg-white/90 transition-all duration-200 shadow-lg"
+              className="bg-white/95 text-foreground px-8 py-4 rounded-full font-semibold hover:bg-white transition-all duration-200 shadow-xl backdrop-blur-sm"
               data-testid="button-explore-services"
             >
               Explorar Servicios
@@ -124,7 +149,7 @@ export default function StripeHeader() {
             <Button 
               onClick={() => scrollToSection('galeria')}
               variant="outline"
-              className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-foreground transition-all duration-200"
+              className="border-2 border-white/80 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/20 hover:border-white transition-all duration-200 backdrop-blur-sm"
               data-testid="button-view-gallery"
             >
               Ver Galería
