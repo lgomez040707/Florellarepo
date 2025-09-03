@@ -6,6 +6,9 @@ export default function StripeHeader() {
   const gradientLayer1Ref = useRef<HTMLDivElement>(null);
   const gradientLayer2Ref = useRef<HTMLDivElement>(null);
   const glareRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const subtitleRef = useRef<HTMLSpanElement>(null);
+  const descriptionRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     // Animaciones GSAP - Movimiento diagonal como Stripe (sup izq a inf der)
@@ -44,6 +47,44 @@ export default function StripeHeader() {
         ease: "sine.inOut"
       });
     }
+
+    // Animaciones GSAP suaves para el texto
+    const timeline = gsap.timeline();
+    
+    if (titleRef.current) {
+      timeline.fromTo(titleRef.current, 
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" }
+      );
+    }
+    
+    if (subtitleRef.current) {
+      timeline.fromTo(subtitleRef.current,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 1, ease: "power2.out" },
+        "-=0.8"
+      );
+    }
+    
+    if (descriptionRef.current) {
+      timeline.fromTo(descriptionRef.current,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 1, ease: "power2.out" },
+        "-=0.6"
+      );
+    }
+
+    // Animación continua sutil para el título principal
+    if (titleRef.current) {
+      gsap.to(titleRef.current, {
+        y: "-5px",
+        duration: 4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+        delay: 2
+      });
+    }
   }, []);
 
   const scrollToSection = (sectionId: string) => {
@@ -55,35 +96,37 @@ export default function StripeHeader() {
 
   return (
     <section id="inicio" className="relative w-full h-screen overflow-hidden bg-white">
-      {/* Capa de gradiente principal - Gradientes suaves (diagonal superior izq a inferior der) */}
+      {/* Capa de gradiente principal - Con más rosa prominente como te gustaba */}
       <div 
         ref={gradientLayer1Ref}
-        className="absolute w-[280%] h-[220%] top-[-20%] left-[-40%] opacity-60"
+        className="absolute w-[320%] h-[240%] top-[-30%] left-[-50%] opacity-70"
         style={{
           background: `
             linear-gradient(135deg, 
-              #ffb366 0%,    /* Naranja suave esquina sup izq */
-              #ff9a9e 20%,   /* Coral suave */
-              #fad0c4 40%,   /* Rosa pastel */
-              #e2b8ff 60%,   /* Púrpura pastel */
-              #c7a8ff 80%,   /* Lavanda */
-              #b8c6ff 100%   /* Azul pastel esquina inf der */
+              #ffb347 0%,    /* Naranja cálido esquina sup izq */
+              #ff8a80 18%,   /* Coral */
+              #ff6b9d 35%,   /* Rosa vibrante - MÁS PROMINENTE */
+              #f48fb1 50%,   /* Rosa suave */
+              #ce93d8 65%,   /* Púrpura rosado */
+              #b39ddb 80%,   /* Lavanda */
+              #90caf9 100%   /* Azul esquina inf der */
             )
           `,
           mixBlendMode: 'multiply'
         }}
       />
 
-      {/* Capa de gradiente secundaria - Complemento sutil */}
+      {/* Capa de gradiente secundaria - Rosa complementario */}
       <div 
         ref={gradientLayer2Ref}
-        className="absolute w-[200%] h-[180%] top-[-15%] left-[-25%] opacity-30"
+        className="absolute w-[250%] h-[200%] top-[-25%] left-[-35%] opacity-45"
         style={{
           background: `
-            radial-gradient(ellipse at 25% 25%, 
-              #ffecd2 0%,
-              #fcb69f 30%,
-              #ffecd2 60%,
+            radial-gradient(ellipse at 30% 30%, 
+              #ff8a80 0%,    /* Coral rosado */
+              #ff6b9d 25%,   /* Rosa central */
+              #f8bbd9 50%,   /* Rosa claro */
+              #e1bee7 75%,   /* Lavanda rosado */
               transparent 100%
             )
           `,
@@ -116,27 +159,26 @@ export default function StripeHeader() {
       {/* Contenido del header */}
       <div className="relative z-20 flex flex-col items-center justify-center h-full text-center px-4">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-gray-900 mb-6 leading-tight" data-testid="text-main-title">
+          <h1 ref={titleRef} className="text-5xl md:text-7xl lg:text-8xl font-bold text-gray-900 mb-6 leading-tight" data-testid="text-main-title">
             Florella
-            <span className="block text-4xl md:text-5xl lg:text-6xl text-gray-800 mt-2">
+            <span ref={subtitleRef} className="block text-4xl md:text-5xl lg:text-6xl text-gray-800 mt-2">
               Eventos y Detalles
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto mb-8 leading-relaxed" data-testid="text-hero-description">
+          <p ref={descriptionRef} className="text-lg md:text-xl text-gray-700 max-w-2xl mx-auto mb-8 leading-relaxed" data-testid="text-hero-description">
             Creamos experiencias únicas a través del arte floral. Desde bodas elegantes hasta eventos corporativos, cada detalle cuenta nuestra historia de pasión y dedicación.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               onClick={() => scrollToSection('servicios')}
-              className="bg-gray-900 text-white px-8 py-4 rounded-full font-semibold hover:bg-gray-800 transition-all duration-200 shadow-xl"
+              className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-8 py-4 rounded-full font-semibold hover:from-pink-600 hover:to-purple-700 hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl"
               data-testid="button-explore-services"
             >
               Explorar Servicios
             </Button>
             <Button 
               onClick={() => scrollToSection('galeria')}
-              variant="outline"
-              className="border-2 border-gray-900 text-gray-900 px-8 py-4 rounded-full font-semibold hover:bg-gray-900 hover:text-white transition-all duration-200"
+              className="bg-gradient-to-r from-orange-400 to-pink-500 text-white px-8 py-4 rounded-full font-semibold hover:from-orange-500 hover:to-pink-600 hover:scale-105 transition-all duration-300 shadow-xl hover:shadow-2xl"
               data-testid="button-view-gallery"
             >
               Ver Galería
